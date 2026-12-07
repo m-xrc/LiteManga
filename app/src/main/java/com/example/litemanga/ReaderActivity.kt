@@ -25,7 +25,7 @@ class ReaderActivity : AppCompatActivity() {
         open(intent.getIntExtra("idx", 0))
     }
 
-    private fun open(i: Int) = lifecycleScope.launch {
+    private fun open(i: Int): kotlinx.coroutines.Job = lifecycleScope.launch {
         try {
             val pages = Api.pages(ids[i])
             val w = resources.displayMetrics.widthPixels
