@@ -63,6 +63,6 @@ class MainActivity : AppCompatActivity() {
 
     private fun load(q: String) = lifecycleScope.launch {
         try { val r = Api.manga(q); items.clear(); items.addAll(r); adapter.notifyDataSetChanged() }
-        catch (e: Exception) { Toast.makeText(this@MainActivity, "Network error", Toast.LENGTH_SHORT).show() }
+        catch (e: Exception) { Toast.makeText(this@MainActivity, "${e.javaClass.simpleName}: ${e.message}", Toast.LENGTH_LONG).show() }
     }
 }
